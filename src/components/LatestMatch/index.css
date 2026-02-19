@@ -1,0 +1,45 @@
+/* Write your CSS here */
+/* src/components/LatestMatch/index.css */
+.latest-match-card {
+  background-color: #0f172a;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.latest-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.team-name {
+  font-family: 'Bree Serif';
+  font-size: 20px;
+}
+
+.match-date,
+.match-venue,
+.match-result {
+  font-family: 'Bree Serif';
+  font-size: 14px;
+}
+
+.latest-team-logo {
+  width: 80px;
+}
+
+.separator {
+  border: 1px solid #475569;
+  margin: 12px 0;
+}
+
+.latest-extra .label {
+  font-family: 'Bree Serif';
+  font-size: 14px;
+}
+
+.latest-extra .value {
+  font-family: 'Bree Serif';
+  font-size: 12px;
+}

@@ -1,0 +1,28 @@
+/* Write your CSS here */
+/* src/components/NotFound/index.css */
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  text-align: center;
+}
+
+.not-found-img {
+  width: 250px;
+  margin-bottom: 16px;
+}
+
+.not-found-heading {
+  font-family: 'Bree Serif';
+  font-size: 28px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.not-found-description {
+  font-family: 'Bree Serif';
+  font-size: 16px;
+  color: #ffffff;
+}

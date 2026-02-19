@@ -1,0 +1,44 @@
+/* Write your CSS here */
+/* src/components/TeamMatches/index.css */
+.team-matches-bg {
+  min-height: 100vh;
+  padding: 16px;
+  color: #ffffff;
+}
+
+/* example gradients; adjust as you like */
+.rcb-bg {
+  background-image: linear-gradient(to bottom, #a4261d, #1e293b);
+}
+
+.kkr-bg {
+  background-image: linear-gradient(to bottom, #5755a7, #1e293b);
+}
+
+/* add other team classes similarly */
+
+.default-bg {
+  background-color: #1e293b;
+}
+
+.team-matches-content {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.team-banner {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-family: 'Bree Serif';
+  font-size: 20px;
+}
+.recent-matches-list {
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+}

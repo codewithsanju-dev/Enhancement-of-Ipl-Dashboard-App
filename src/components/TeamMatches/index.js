@@ -1,12 +1,22 @@
-// src/components/TeamMatches/index.js
 import {Component} from 'react'
 import Loader from 'react-loader-spinner'
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
 import './index.css'
 
+const teamColors = {
+  RCB: 'rcb',
+  KKR: 'kkr',
+  KXP: 'kxip',
+  CSK: 'csk',
+  RR: 'rr',
+  MI: 'mi',
+  SH: 'srh',
+  DC: 'dc',
+}
+
 class TeamMatches extends Component {
-  state = {teamData: {}, isLoading: true}
+  state = {matchesData: {}, isLoading: true}
 
   componentDidMount() {
     this.getTeamMatches()
@@ -15,9 +25,11 @@ class TeamMatches extends Component {
   getTeamMatches = async () => {
     const {match} = this.props
     const {id} = match.params
+
     const response = await fetch(`https://apis.ccbp.in/ipl/${id}`)
     const data = await response.json()
-    const updatedData = {
+
+    const formattedData = {
       teamBannerUrl: data.team_banner_url,
       latestMatchDetails: {
         umpires: data.latest_match_details.umpires,
@@ -32,49 +44,52 @@ class TeamMatches extends Component {
         secondInnings: data.latest_match_details.second_innings,
         matchStatus: data.latest_match_details.match_status,
       },
-      recentMatches: data.recent_matches.map(each => ({
-        umpires: each.umpires,
-        result: each.result,
-        manOfTheMatch: each.man_of_the_match,
-        id: each.id,
-        date: each.date,
-        venue: each.venue,
-        competingTeam: each.competing_team,
-        competingTeamLogo: each.competing_team_logo,
-        firstInnings: each.first_innings,
-        secondInnings: each.second_innings,
-        matchStatus: each.match_status,
+      recentMatches: data.recent_matches.map(eachMatch => ({
+        id: eachMatch.id,
+        competingTeam: eachMatch.competing_team,
+        competingTeamLogo: eachMatch.competing_team_logo,
+        result: eachMatch.result,
+        matchStatus: eachMatch.match_status,
       })),
     }
-    this.setState({teamData: updatedData, isLoading: false})
+
+    this.setState({matchesData: formattedData, isLoading: false})
+  }
+
+  renderLoader = () => (
+    // eslint-disable-next-line react/no-unknown-property
+    <div testid="loader" className="loader-container">
+      <Loader type="Oval" color="#ffffff" height={50} width={50} />
+    </div>
+  )
+
+  renderTeamMatches = () => {
+    const {matchesData} = this.state
+    const {teamBannerUrl, latestMatchDetails, recentMatches} = matchesData
+
+    return (
+      <div className="team-matches-responsive-container">
+        <img src={teamBannerUrl} alt="team banner" className="team-banner" />
+        <LatestMatch latestMatchDetails={latestMatchDetails} />
+        <ul className="recent-matches-list">
+          {recentMatches.map(eachMatch => (
+            <MatchCard key={eachMatch.id} matchData={eachMatch} />
+          ))}
+        </ul>
+      </div>
+    )
   }
 
   render() {
-    const {isLoading, teamData} = this.state
-    const {teamBannerUrl, latestMatchDetails, recentMatches} = teamData
+    const {isLoading} = this.state
+    const {match} = this.props
+    const {id} = match.params
+
+    const bgClass = teamColors[id]
 
     return (
-      <div className="team-matches-bg">
-        {isLoading ? (
-          <div data-testid="loader">
-            <Loader type="Oval" color="#ffffff" height={50} width={50} />
-          </div>
-        ) : (
-          <div className="team-matches-content">
-            <img
-              src={teamBannerUrl}
-              alt="team banner"
-              className="team-banner"
-            />
-            <h1 className="section-heading">Latest Matches</h1>
-            <LatestMatch latestMatch={latestMatchDetails} />
-            <ul className="recent-matches-list">
-              {recentMatches.map(eachMatch => (
-                <MatchCard key={eachMatch.id} matchDetails={eachMatch} />
-              ))}
-            </ul>
-          </div>
-        )}
+      <div className={`team-matches-container ${bgClass}`}>
+        {isLoading ? this.renderLoader() : this.renderTeamMatches()}
       </div>
     )
   }

@@ -1,19 +1,11 @@
+/* eslint-disable react/no-unknown-property */
 import {Component} from 'react'
 import Loader from 'react-loader-spinner'
+import {Link} from 'react-router-dom'
+import {PieChart, Pie, Cell, Legend} from 'recharts'
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
 import './index.css'
-
-const teamColors = {
-  RCB: 'rcb',
-  KKR: 'kkr',
-  KXP: 'kxip',
-  CSK: 'csk',
-  RR: 'rr',
-  MI: 'mi',
-  SH: 'srh',
-  DC: 'dc',
-}
 
 class TeamMatches extends Component {
   state = {matchesData: {}, isLoading: true}
@@ -57,7 +49,6 @@ class TeamMatches extends Component {
   }
 
   renderLoader = () => (
-    // eslint-disable-next-line react/no-unknown-property
     <div testid="loader" className="loader-container">
       <Loader type="Oval" color="#ffffff" height={50} width={50} />
     </div>
@@ -67,11 +58,56 @@ class TeamMatches extends Component {
     const {matchesData} = this.state
     const {teamBannerUrl, latestMatchDetails, recentMatches} = matchesData
 
+    // ✅ Calculate stats
+    const won = recentMatches.filter(m => m.matchStatus === 'Won').length
+    const lost = recentMatches.filter(m => m.matchStatus === 'Lost').length
+    const draw = recentMatches.filter(
+      m => m.matchStatus !== 'Won' && m.matchStatus !== 'Lost',
+    ).length
+
+    const pieData = [
+      {name: 'Won', value: won},
+      {name: 'Lost', value: lost},
+      {name: 'Draw', value: draw},
+    ]
+
     return (
       <div className="team-matches-responsive-container">
-        <img src={teamBannerUrl} alt="team banner" className="team-banner" />
+        {/* ✅ Back Button */}
+        <Link to="/">
+          <button type="button">Back</button>
+        </Link>
+
+        {/* ✅ Banner */}
+        <img src={teamBannerUrl} alt="team banner" />
+
+        {/* ✅ Latest Match */}
         <LatestMatch latestMatchDetails={latestMatchDetails} />
-        <ul className="recent-matches-list">
+
+        {/* ✅ PIE CHART */}
+        <div>
+          <PieChart width={400} height={300}>
+            <Pie
+              data={pieData}
+              dataKey="value"
+              nameKey="name"
+              cx="50%"
+              cy="50%"
+              outerRadius={100}
+              label
+            >
+              <Cell fill="#18ed66" />
+              <Cell fill="#e31a1a" />
+              <Cell fill="#ffffff" />
+            </Pie>
+
+            {/* ✅ IMPORTANT */}
+            <Legend />
+          </PieChart>
+        </div>
+
+        {/* ✅ Recent Matches */}
+        <ul>
           {recentMatches.map(eachMatch => (
             <MatchCard key={eachMatch.id} matchData={eachMatch} />
           ))}
@@ -82,13 +118,9 @@ class TeamMatches extends Component {
 
   render() {
     const {isLoading} = this.state
-    const {match} = this.props
-    const {id} = match.params
-
-    const bgClass = teamColors[id]
 
     return (
-      <div className={`team-matches-container ${bgClass}`}>
+      <div className="team-matches-container">
         {isLoading ? this.renderLoader() : this.renderTeamMatches()}
       </div>
     )
